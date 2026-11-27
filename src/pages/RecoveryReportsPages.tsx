@@ -13,10 +13,12 @@ import {
 } from 'recharts';
 import { AppShell } from '../components/AppShell';
 import { useFitCore } from '../context/FitCoreContext';
+import { useTheme } from '../context/ThemeContext';
 import { generateMonthlyFitnessPdf } from '../lib/pdfReport';
 
 export const SleepRecoveryPage: React.FC = () => {
   const { analysis, hydrationLogs, sleepLogs, workoutSessions, logHydration, logSleepRecovery } = useFitCore();
+  const { theme } = useTheme();
 
   const [logDate, setLogDate] = useState(new Date().toISOString().slice(0, 10));
   const [durationHours, setDurationHours] = useState(7.5);
@@ -56,23 +58,39 @@ export const SleepRecoveryPage: React.FC = () => {
     });
   };
 
+  const gridStroke = theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.08)';
+  const tooltipStyle =
+    theme === 'dark'
+      ? {
+          backgroundColor: '#121417',
+          borderColor: 'rgba(255,255,255,0.12)',
+          borderRadius: '0.75rem',
+          color: '#F1F5F9',
+        }
+      : {
+          backgroundColor: '#FFFFFF',
+          borderColor: '#E2E8F0',
+          borderRadius: '0.75rem',
+          color: '#0F172A',
+        };
+
   return (
     <AppShell title="Sleep, Recovery & Hydration">
       <div className="space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <form onSubmit={handleSaveSleep} className="lg:col-span-6 rounded-2xl border border-white/10 bg-[#121417] p-6 space-y-4">
-            <h2 className="font-display text-xl font-bold text-white">Log Daily Recovery</h2>
+          <form onSubmit={handleSaveSleep} className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6 space-y-4">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Log Daily Recovery</h2>
             <div className="grid grid-cols-2 gap-4">
-              <label className="block text-xs text-slate-300">
+              <label className="block text-xs text-slate-700 dark:text-slate-300">
                 Date
                 <input
                   type="date"
                   value={logDate}
                   onChange={(e) => setLogDate(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-sm text-white font-mono"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-sm text-slate-900 dark:text-white font-mono"
                 />
               </label>
-              <label className="block text-xs text-slate-300">
+              <label className="block text-xs text-slate-700 dark:text-slate-300">
                 Sleep Duration (hours)
                 <input
                   type="number"
@@ -81,10 +99,10 @@ export const SleepRecoveryPage: React.FC = () => {
                   max={24}
                   value={durationHours}
                   onChange={(e) => setDurationHours(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-sm text-white font-mono tabular-nums"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-sm text-slate-900 dark:text-white font-mono tabular-nums"
                 />
               </label>
-              <label className="block text-xs text-slate-300">
+              <label className="block text-xs text-slate-700 dark:text-slate-300">
                 Sleep Quality (1–5)
                 <input
                   type="number"
@@ -92,10 +110,10 @@ export const SleepRecoveryPage: React.FC = () => {
                   max={5}
                   value={sleepQuality}
                   onChange={(e) => setSleepQuality(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-sm text-white font-mono"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-sm text-slate-900 dark:text-white font-mono"
                 />
               </label>
-              <label className="block text-xs text-slate-300">
+              <label className="block text-xs text-slate-700 dark:text-slate-300">
                 Energy Level (1–5)
                 <input
                   type="number"
@@ -103,10 +121,10 @@ export const SleepRecoveryPage: React.FC = () => {
                   max={5}
                   value={energyLevel}
                   onChange={(e) => setEnergyLevel(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-sm text-white font-mono"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-sm text-slate-900 dark:text-white font-mono"
                 />
               </label>
-              <label className="block text-xs text-slate-300">
+              <label className="block text-xs text-slate-700 dark:text-slate-300">
                 Muscle Soreness (1–5)
                 <input
                   type="number"
@@ -114,10 +132,10 @@ export const SleepRecoveryPage: React.FC = () => {
                   max={5}
                   value={sorenessLevel}
                   onChange={(e) => setSorenessLevel(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-sm text-white font-mono"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-sm text-slate-900 dark:text-white font-mono"
                 />
               </label>
-              <label className="flex items-center gap-2 pt-6 text-xs text-slate-300 cursor-pointer">
+              <label className="flex items-center gap-2 pt-6 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isRestDay}
@@ -135,18 +153,18 @@ export const SleepRecoveryPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="lg:col-span-6 rounded-2xl border border-white/10 bg-[#121417] p-6 space-y-5">
-            <h2 className="font-display text-xl font-bold text-white">Hydration & Training Consistency</h2>
-            <div className="rounded-xl border border-white/10 bg-[#090A0B] p-4 space-y-3">
+          <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6 space-y-5">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Hydration & Training Consistency</h2>
+            <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] p-4 space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Today’s Water Intake</span>
-                <span className="font-mono text-white tabular-nums">
+                <span className="text-slate-600 dark:text-slate-400">Today’s Water Intake</span>
+                <span className="font-mono font-semibold text-slate-900 dark:text-white tabular-nums">
                   {waterToday} / {analysis.waterMl} ml
                 </span>
               </div>
-              <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+              <div className="h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
                 <div
-                  className="h-full bg-sky-400 transition-all"
+                  className="h-full bg-sky-500 dark:bg-sky-400 transition-all"
                   style={{ width: `${Math.min(100, (waterToday / analysis.waterMl) * 100)}%` }}
                 />
               </div>
@@ -157,7 +175,7 @@ export const SleepRecoveryPage: React.FC = () => {
                   step={50}
                   value={waterAddMl}
                   onChange={(e) => setWaterAddMl(Number(e.target.value))}
-                  className="w-24 rounded-lg border border-white/10 bg-[#121417] px-2.5 py-1.5 text-xs text-white font-mono"
+                  className="w-24 rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
                 />
                 <button
                   type="button"
@@ -169,16 +187,16 @@ export const SleepRecoveryPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#090A0B] p-4 flex items-center justify-between">
+            <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] p-4 flex items-center justify-between">
               <div>
-                <p className="text-xs text-slate-400">Completed Workout Sessions</p>
-                <p className="mt-1 font-mono text-xl font-semibold text-white tabular-nums">
+                <p className="text-xs text-slate-600 dark:text-slate-400">Completed Workout Sessions</p>
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-white tabular-nums">
                   {workoutSessions.filter((w) => w.completed).length}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs text-slate-400">Logged Rest Days</p>
-                <p className="mt-1 font-mono text-xl font-semibold text-white tabular-nums">
+                <p className="text-xs text-slate-600 dark:text-slate-400">Logged Rest Days</p>
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-white tabular-nums">
                   {sleepLogs.filter((s) => s.isRestDay).length}
                 </p>
               </div>
@@ -189,8 +207,8 @@ export const SleepRecoveryPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#121417] p-6">
-          <h3 className="font-display text-lg font-bold text-white mb-4">Weekly Sleep Trend (Hours)</h3>
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6">
+          <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white mb-4">Weekly Sleep Trend (Hours)</h3>
           {sleepChartData.length === 0 ? (
             <p className="py-8 text-center text-xs text-slate-500">
               Log your sleep duration above to chart weekly recovery trends.
@@ -199,17 +217,11 @@ export const SleepRecoveryPage: React.FC = () => {
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={sleepChartData}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                  <CartesianGrid stroke={gridStroke} vertical={false} />
                   <XAxis dataKey="date" stroke="#64748B" fontSize={12} />
                   <YAxis stroke="#64748B" fontSize={12} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#121417',
-                      borderColor: 'rgba(255,255,255,0.12)',
-                      borderRadius: '0.75rem',
-                    }}
-                  />
-                  <Bar dataKey="hours" fill="#60A5FA" radius={[6, 6, 0, 0]} />
+                  <Tooltip contentStyle={tooltipStyle} />
+                  <Bar dataKey="hours" fill={theme === 'dark' ? '#60A5FA' : '#2563EB'} radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -230,6 +242,7 @@ export const ReportsPage: React.FC = () => {
     sleepLogs,
     hydrationLogs,
   } = useFitCore();
+  const { theme } = useTheme();
 
   const today = new Date();
   const thirtyDaysAgo = new Date(today);
@@ -288,27 +301,45 @@ export const ReportsPage: React.FC = () => {
     });
   };
 
+  const gridStroke = theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.08)';
+  const calStroke = theme === 'dark' ? '#A3E635' : '#65A30D';
+  const protStroke = theme === 'dark' ? '#38BDF8' : '#0284C7';
+  const tooltipStyle =
+    theme === 'dark'
+      ? {
+          backgroundColor: '#121417',
+          borderColor: 'rgba(255,255,255,0.12)',
+          borderRadius: '0.75rem',
+          color: '#F1F5F9',
+        }
+      : {
+          backgroundColor: '#FFFFFF',
+          borderColor: '#E2E8F0',
+          borderRadius: '0.75rem',
+          color: '#0F172A',
+        };
+
   return (
     <AppShell title="Analytics & Monthly PDF Reports">
       <div className="space-y-6">
-        <div className="rounded-2xl border border-white/10 bg-[#121417] p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="text-xs text-slate-300">
+            <label className="text-xs text-slate-700 dark:text-slate-300">
               From
               <input
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="ml-2 rounded-lg border border-white/10 bg-[#090A0B] px-2.5 py-1.5 text-xs text-white font-mono"
+                className="ml-2 rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
               />
             </label>
-            <label className="text-xs text-slate-300">
+            <label className="text-xs text-slate-700 dark:text-slate-300">
               To
               <input
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="ml-2 rounded-lg border border-white/10 bg-[#090A0B] px-2.5 py-1.5 text-xs text-white font-mono"
+                className="ml-2 rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
               />
             </label>
           </div>
@@ -318,7 +349,7 @@ export const ReportsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDemoPreview((v) => !v)}
-                className="rounded-lg border border-white/15 bg-[#090A0B] px-3.5 py-2 text-xs text-slate-200 hover:border-white/30"
+                className="rounded-lg border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2 text-xs text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/30"
               >
                 {showDemoPreview ? 'Hide Labeled Demo Preview' : 'Preview Sample Chart Layout'}
               </button>
@@ -335,45 +366,45 @@ export const ReportsPage: React.FC = () => {
         </div>
 
         {showDemoPreview && !hasRealData && (
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-800 dark:text-amber-200">
             <strong>Labeled Demo Preview:</strong> Sample chart data is shown below strictly for layout inspection and does not represent your actual fitness logs.
           </div>
         )}
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-white/10 bg-[#121417] p-5">
-            <p className="text-xs text-slate-400">Food Entries in Range</p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-white tabular-nums">
+          <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5">
+            <p className="text-xs text-slate-600 dark:text-slate-400">Food Entries in Range</p>
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
               {diaryEntries.filter((e) => e.entryDate >= dateFrom && e.entryDate <= dateTo).length}
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#121417] p-5">
-            <p className="text-xs text-slate-400">Workouts Completed</p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-white tabular-nums">
+          <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5">
+            <p className="text-xs text-slate-600 dark:text-slate-400">Workouts Completed</p>
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
               {workoutSessions.filter((w) => w.completed && w.sessionDate >= dateFrom && w.sessionDate <= dateTo).length}
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#121417] p-5">
-            <p className="text-xs text-slate-400">Hydration Logs</p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-white tabular-nums">
+          <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5">
+            <p className="text-xs text-slate-600 dark:text-slate-400">Hydration Logs</p>
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
               {hydrationLogs.filter((h) => h.logDate >= dateFrom && h.logDate <= dateTo).length}
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#121417] p-5">
-            <p className="text-xs text-slate-400">Sleep Logs</p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-white tabular-nums">
+          <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5">
+            <p className="text-xs text-slate-600 dark:text-slate-400">Sleep Logs</p>
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
               {sleepLogs.filter((s) => s.logDate >= dateFrom && s.logDate <= dateTo).length}
             </p>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#121417] p-6 space-y-4">
-          <h2 className="font-display text-xl font-bold text-white">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6 space-y-4">
+          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
             Calorie & Protein Consistency {showDemoPreview && !hasRealData ? '(Demo Preview)' : ''}
           </h2>
           {calorieTrend.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/10 bg-[#090A0B] p-8 text-center">
-              <p className="text-sm text-slate-300">No nutrition logs recorded in {dateFrom} – {dateTo}.</p>
+            <div className="rounded-xl border border-dashed border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] p-8 text-center">
+              <p className="text-sm text-slate-700 dark:text-slate-300">No nutrition logs recorded in {dateFrom} – {dateTo}.</p>
               <p className="mt-1 text-xs text-slate-500">
                 Log meals in your Food Diary to view real calorie and protein consistency charts.
               </p>
@@ -382,19 +413,13 @@ export const ReportsPage: React.FC = () => {
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={calorieTrend}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                  <CartesianGrid stroke={gridStroke} vertical={false} />
                   <XAxis dataKey="date" stroke="#64748B" fontSize={12} />
-                  <YAxis yAxisId="left" stroke="#A3E635" fontSize={12} />
-                  <YAxis yAxisId="right" orientation="right" stroke="#38BDF8" fontSize={12} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#121417',
-                      borderColor: 'rgba(255,255,255,0.12)',
-                      borderRadius: '0.75rem',
-                    }}
-                  />
-                  <Line yAxisId="left" type="monotone" dataKey="calories" stroke="#A3E635" strokeWidth={2.5} />
-                  <Line yAxisId="right" type="monotone" dataKey="protein" stroke="#38BDF8" strokeWidth={2} />
+                  <YAxis yAxisId="left" stroke={calStroke} fontSize={12} />
+                  <YAxis yAxisId="right" orientation="right" stroke={protStroke} fontSize={12} />
+                  <Tooltip contentStyle={tooltipStyle} />
+                  <Line yAxisId="left" type="monotone" dataKey="calories" stroke={calStroke} strokeWidth={2.5} />
+                  <Line yAxisId="right" type="monotone" dataKey="protein" stroke={protStroke} strokeWidth={2} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

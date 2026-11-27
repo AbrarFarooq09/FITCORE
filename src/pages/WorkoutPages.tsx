@@ -133,12 +133,12 @@ export const WorkoutPlannerPage: React.FC = () => {
     <AppShell title="Workout Planner & Logger">
       <div className="space-y-6">
         {/* Split Generator Bar */}
-        <div className="rounded-2xl border border-white/10 bg-[#121417] p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-xl font-bold text-white">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
               {currentPlan ? currentPlan.title : 'Generate Your Workout Split'}
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               Adapted for {profile.experienceLevel} level · Equipment: {profile.equipmentAvailable.join(', ')}
               {profile.injuriesLimitations ? ` · Filtered for: ${profile.injuriesLimitations}` : ''}
             </p>
@@ -148,7 +148,7 @@ export const WorkoutPlannerPage: React.FC = () => {
               value={selectedSplit}
               onChange={(e) => setSelectedSplit(e.target.value as SplitType)}
               aria-label="Workout split template"
-              className="rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-xs text-white"
+              className="rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-xs text-slate-900 dark:text-white"
             >
               <option value="full_body">Full Body (3 days)</option>
               <option value="upper_lower">Upper / Lower (4 days)</option>
@@ -166,17 +166,17 @@ export const WorkoutPlannerPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowCustomBuilder((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#090A0B] px-3.5 py-2 text-xs font-medium text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2 text-xs font-medium text-slate-900 dark:text-white"
             >
-              <Plus className="h-3.5 w-3.5 text-[#A3E635]" />
+              <Plus className="h-3.5 w-3.5 text-lime-700 dark:text-[#A3E635]" />
               <span>Custom Workout</span>
             </button>
           </div>
         </div>
 
         {showCustomBuilder && (
-          <form onSubmit={handleCreateCustomPlan} className="rounded-2xl border border-white/10 bg-[#121417] p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
-            <label className="sm:col-span-2 block text-xs text-slate-300">
+          <form onSubmit={handleCreateCustomPlan} className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+            <label className="sm:col-span-2 block text-xs text-slate-700 dark:text-slate-300">
               Custom Workout Title
               <input
                 type="text"
@@ -184,15 +184,15 @@ export const WorkoutPlannerPage: React.FC = () => {
                 value={customTitle}
                 onChange={(e) => setCustomTitle(e.target.value)}
                 placeholder="e.g., Morning Conditioning & Pull"
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-sm text-white"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-sm text-slate-900 dark:text-white"
               />
             </label>
-            <label className="block text-xs text-slate-300">
+            <label className="block text-xs text-slate-700 dark:text-slate-300">
               Primary Exercise
               <select
                 value={customExerciseName}
                 onChange={(e) => setCustomExerciseName(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-sm text-white"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-sm text-slate-900 dark:text-white"
               >
                 {EXERCISE_LIBRARY.map((ex) => (
                   <option key={ex.id} value={ex.name}>
@@ -201,7 +201,7 @@ export const WorkoutPlannerPage: React.FC = () => {
                 ))}
               </select>
             </label>
-            <label className="block text-xs text-slate-300">
+            <label className="block text-xs text-slate-700 dark:text-slate-300">
               Sets × Reps
               <div className="mt-1.5 flex gap-2">
                 <input
@@ -210,13 +210,13 @@ export const WorkoutPlannerPage: React.FC = () => {
                   max={10}
                   value={customSetsCount}
                   onChange={(e) => setCustomSetsCount(Number(e.target.value))}
-                  className="w-16 rounded-lg border border-white/10 bg-[#090A0B] px-2 py-2 text-sm text-white font-mono"
+                  className="w-16 rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-2 py-2 text-sm text-slate-900 dark:text-white font-mono"
                 />
                 <input
                   type="text"
                   value={customReps}
                   onChange={(e) => setCustomReps(e.target.value)}
-                  className="flex-1 rounded-lg border border-white/10 bg-[#090A0B] px-2 py-2 text-sm text-white font-mono"
+                  className="flex-1 rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-2 py-2 text-sm text-slate-900 dark:text-white font-mono"
                 />
               </div>
             </label>
@@ -232,10 +232,10 @@ export const WorkoutPlannerPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left: Split Days + Rest Timer */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="rounded-2xl border border-white/10 bg-[#121417] p-5 space-y-3">
-              <h3 className="font-display text-lg font-bold text-white">Training Days</h3>
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5 space-y-3">
+              <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">Training Days</h3>
               {!currentPlan ? (
-                <p className="text-xs text-slate-400">Select a split above to generate training days.</p>
+                <p className="text-xs text-slate-600 dark:text-slate-400">Select a split above to generate training days.</p>
               ) : (
                 <div className="space-y-2">
                   {currentPlan.days.map((day) => {
@@ -247,13 +247,13 @@ export const WorkoutPlannerPage: React.FC = () => {
                         onClick={() => startDaySession(day)}
                         className={`w-full text-left rounded-xl border p-3.5 transition-colors ${
                           selected
-                            ? 'border-[#A3E635] bg-[#A3E635]/10'
-                            : 'border-white/10 bg-[#090A0B] hover:border-white/25'
+                            ? 'border-lime-600 dark:border-[#A3E635] bg-lime-50 dark:bg-[#A3E635]/10'
+                            : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] hover:border-slate-300 dark:hover:border-white/25'
                         }`}
                       >
-                        <p className="text-xs font-semibold text-[#A3E635]">{day.dayLabel}</p>
-                        <p className="text-sm font-medium text-white">{day.focus}</p>
-                        <p className="text-[11px] text-slate-400 mt-0.5 tabular-nums">
+                        <p className="text-xs font-semibold text-lime-700 dark:text-[#A3E635]">{day.dayLabel}</p>
+                        <p className="text-sm font-medium text-slate-900 dark:text-white">{day.focus}</p>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 tabular-nums">
                           {day.exercises.length} exercises
                         </p>
                       </button>
@@ -264,13 +264,13 @@ export const WorkoutPlannerPage: React.FC = () => {
             </div>
 
             {/* Rest Timer */}
-            <div className="rounded-2xl border border-white/10 bg-[#121417] p-5 space-y-4">
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Timer className="h-4 w-4 text-[#A3E635]" />
-                  <h3 className="font-display text-lg font-bold text-white">Rest Timer</h3>
+                  <Timer className="h-4 w-4 text-lime-700 dark:text-[#A3E635]" />
+                  <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">Rest Timer</h3>
                 </div>
-                <span className="font-mono text-2xl font-bold text-white tabular-nums">
+                <span className="font-mono text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
                   {Math.floor(restSecondsLeft / 60)}:{String(restSecondsLeft % 60).padStart(2, '0')}
                 </span>
               </div>
@@ -283,7 +283,7 @@ export const WorkoutPlannerPage: React.FC = () => {
                       setTimerRunning(false);
                       setRestSecondsLeft(sec);
                     }}
-                    className="flex-1 rounded-lg border border-white/10 bg-[#090A0B] py-1.5 text-xs font-mono text-slate-300 hover:text-white"
+                    className="flex-1 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] py-1.5 text-xs font-mono text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                   >
                     {sec}s
                   </button>
@@ -304,7 +304,7 @@ export const WorkoutPlannerPage: React.FC = () => {
                     setTimerRunning(false);
                     setRestSecondsLeft(90);
                   }}
-                  className="inline-flex items-center justify-center rounded-lg border border-white/10 px-3 py-2 text-slate-300 hover:text-white"
+                  className="inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-white/10 px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                   aria-label="Reset rest timer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
@@ -316,17 +316,17 @@ export const WorkoutPlannerPage: React.FC = () => {
           {/* Right: Active Session Logging */}
           <div className="lg:col-span-8 space-y-5">
             {!activeDay ? (
-              <div className="rounded-2xl border border-dashed border-white/10 bg-[#121417] p-8 text-center">
-                <p className="text-sm text-slate-300">Select a training day to start logging sets and weights.</p>
+              <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] p-8 text-center">
+                <p className="text-sm text-slate-600 dark:text-slate-300">Select a training day to start logging sets and weights.</p>
               </div>
             ) : (
-              <div className="rounded-2xl border border-white/10 bg-[#121417] p-6 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
                   <div>
-                    <p className="text-xs text-[#A3E635] font-semibold">{activeDay.dayLabel}</p>
-                    <h3 className="font-display text-2xl font-bold text-white">{activeDay.focus}</h3>
+                    <p className="text-xs text-lime-700 dark:text-[#A3E635] font-semibold">{activeDay.dayLabel}</p>
+                    <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white">{activeDay.focus}</h3>
                   </div>
-                  <label className="text-xs text-slate-400">
+                  <label className="text-xs text-slate-600 dark:text-slate-400">
                     Duration (mins)
                     <input
                       type="number"
@@ -334,7 +334,7 @@ export const WorkoutPlannerPage: React.FC = () => {
                       max={180}
                       value={durationMins}
                       onChange={(e) => setDurationMins(Number(e.target.value))}
-                      className="ml-2 w-16 rounded-lg border border-white/10 bg-[#090A0B] px-2 py-1 text-xs text-white font-mono"
+                      className="ml-2 w-16 rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-2 py-1 text-xs text-slate-900 dark:text-white font-mono"
                     />
                   </label>
                 </div>
@@ -342,41 +342,41 @@ export const WorkoutPlannerPage: React.FC = () => {
                 {activeDay.exercises.map((ex) => {
                   const exSets = activeSets.filter((s) => s.exerciseName === ex.exerciseName);
                   return (
-                    <div key={ex.id} className="rounded-xl border border-white/10 bg-[#090A0B] p-4 space-y-3">
+                    <div key={ex.id} className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <h4 className="text-sm font-semibold text-white">{ex.exerciseName}</h4>
-                          <p className="text-[11px] text-slate-400">
+                          <h4 className="text-sm font-semibold text-slate-900 dark:text-white">{ex.exerciseName}</h4>
+                          <p className="text-[11px] text-slate-600 dark:text-slate-400">
                             {ex.targetMuscle} · {ex.equipment} · Target: {ex.sets} × {ex.reps} · Rest {ex.restSeconds}s
                           </p>
                         </div>
                       </div>
-                      <p className="text-xs text-slate-400 leading-relaxed">{ex.instructions}</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{ex.instructions}</p>
 
                       <div className="space-y-2 pt-1">
                         {exSets.map((s) => (
                           <div key={s.id} className="grid grid-cols-12 gap-2 items-center text-xs">
-                            <span className="col-span-2 font-mono text-slate-400 tabular-nums">
+                            <span className="col-span-2 font-mono text-slate-600 dark:text-slate-400 tabular-nums">
                               Set {s.setNumber}
                             </span>
-                            <label className="col-span-4 flex items-center gap-1.5 text-slate-400">
+                            <label className="col-span-4 flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
                               <input
                                 type="number"
                                 step="2.5"
                                 min={0}
                                 value={s.weightKg}
                                 onChange={(e) => updateSetField(s.id, { weightKg: Number(e.target.value) })}
-                                className="w-20 rounded border border-white/10 bg-[#121417] px-2 py-1 text-white font-mono tabular-nums"
+                                className="w-20 rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] px-2 py-1 text-slate-900 dark:text-white font-mono tabular-nums"
                               />
                               <span>kg</span>
                             </label>
-                            <label className="col-span-4 flex items-center gap-1.5 text-slate-400">
+                            <label className="col-span-4 flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
                               <input
                                 type="number"
                                 min={0}
                                 value={s.completedReps}
                                 onChange={(e) => updateSetField(s.id, { completedReps: Number(e.target.value) })}
-                                className="w-16 rounded border border-white/10 bg-[#121417] px-2 py-1 text-white font-mono tabular-nums"
+                                className="w-16 rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] px-2 py-1 text-slate-900 dark:text-white font-mono tabular-nums"
                               />
                               <span>reps</span>
                             </label>
@@ -387,7 +387,7 @@ export const WorkoutPlannerPage: React.FC = () => {
                                 className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
                                   s.completed
                                     ? 'border-[#A3E635] bg-[#A3E635] text-[#090A0B]'
-                                    : 'border-white/15 bg-[#121417] text-slate-400 hover:text-white'
+                                    : 'border-slate-300 dark:border-white/15 bg-white dark:bg-[#121417] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                                 }`}
                                 aria-label={`Mark set ${s.setNumber} complete`}
                               >
@@ -407,7 +407,7 @@ export const WorkoutPlannerPage: React.FC = () => {
                     value={sessionNotes}
                     onChange={(e) => setSessionNotes(e.target.value)}
                     placeholder="Optional session notes (energy, form cues, progressive overload targets)..."
-                    className="w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2 text-xs text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                   />
                   <button
                     type="button"
@@ -421,21 +421,21 @@ export const WorkoutPlannerPage: React.FC = () => {
             )}
 
             {/* Previous Sessions */}
-            <div className="rounded-2xl border border-white/10 bg-[#121417] p-5 space-y-3">
-              <h3 className="font-display text-lg font-bold text-white">Previous Workout Sessions</h3>
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5 space-y-3">
+              <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">Previous Workout Sessions</h3>
               {workoutSessions.length === 0 ? (
                 <p className="text-xs text-slate-500">No completed workouts recorded yet.</p>
               ) : (
-                <div className="divide-y divide-white/5">
+                <div className="divide-y divide-slate-200 dark:divide-white/5">
                   {workoutSessions.slice(0, 8).map((sess) => (
                     <div key={sess.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div>
-                        <p className="font-medium text-white">{sess.title}</p>
-                        <p className="text-slate-400">
+                        <p className="font-medium text-slate-900 dark:text-white">{sess.title}</p>
+                        <p className="text-slate-600 dark:text-slate-400">
                           {sess.sessionDate} · {sess.durationMins} mins · {sess.sets.filter((s) => s.completed).length}/{sess.sets.length} sets completed
                         </p>
                       </div>
-                      <span className="font-mono text-[#A3E635]">Completed</span>
+                      <span className="font-mono font-semibold text-lime-700 dark:text-[#A3E635]">Completed</span>
                     </div>
                   ))}
                 </div>
@@ -473,22 +473,22 @@ export const ExerciseLibraryPage: React.FC = () => {
   return (
     <AppShell title="Exercise Library">
       <div className="space-y-6">
-        <div className="rounded-2xl border border-white/10 bg-[#121417] p-5 flex flex-wrap items-center gap-3">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5 flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="h-4 w-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search exercises, muscle group, or equipment..."
-              className="w-full rounded-lg border border-white/10 bg-[#090A0B] pl-9 pr-3 py-2 text-sm text-white"
+              className="w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-white"
             />
           </div>
           <select
             value={muscleFilter}
             onChange={(e) => setMuscleFilter(e.target.value)}
             aria-label="Filter by target muscle"
-            className="rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-xs text-white"
+            className="rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-xs text-slate-900 dark:text-white"
           >
             {muscles.map((m) => (
               <option key={m} value={m}>
@@ -500,7 +500,7 @@ export const ExerciseLibraryPage: React.FC = () => {
             value={difficultyFilter}
             onChange={(e) => setDifficultyFilter(e.target.value)}
             aria-label="Filter by difficulty"
-            className="rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-xs text-white"
+            className="rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-xs text-slate-900 dark:text-white"
           >
             <option value="All">All Levels</option>
             <option value="beginner">Beginner</option>
@@ -514,20 +514,20 @@ export const ExerciseLibraryPage: React.FC = () => {
             const lowerInj = profile.injuriesLimitations.toLowerCase();
             const hasConflict = ex.contraindications.some((c) => lowerInj.includes(c.replace('_', ' ')));
             return (
-              <div key={ex.id} className="rounded-2xl border border-white/10 bg-[#121417] p-5 space-y-3">
+              <div key={ex.id} className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-5 space-y-3">
                 <div>
-                  <p className="text-[11px] text-[#A3E635] font-medium capitalize">
+                  <p className="text-[11px] text-lime-700 dark:text-[#A3E635] font-medium capitalize">
                     {ex.targetMuscle} · {ex.equipment} · {ex.difficulty}
                   </p>
-                  <h2 className="mt-1 font-display text-xl font-bold text-white">{ex.name}</h2>
+                  <h2 className="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white">{ex.name}</h2>
                 </div>
-                <p className="text-xs leading-relaxed text-slate-400">{ex.instructions}</p>
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-300 font-mono tabular-nums">
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{ex.instructions}</p>
+                <div className="pt-2 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-xs text-slate-700 dark:text-slate-300 font-mono tabular-nums">
                   <span>{ex.defaultSets} sets × {ex.defaultReps}</span>
                   <span>Rest {ex.restSeconds}s</span>
                 </div>
                 {hasConflict && (
-                  <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
+                  <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-800 dark:text-amber-200">
                     Caution: May conflict with your reported limitation ({profile.injuriesLimitations}).
                   </p>
                 )}

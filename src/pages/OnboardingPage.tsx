@@ -89,16 +89,20 @@ export const OnboardingPage: React.FC = () => {
     navigate('/dashboard');
   };
 
+  const inputClass =
+    'mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white';
+  const labelClass = 'block text-xs text-slate-700 dark:text-slate-300';
+
   return (
     <AppShell title="Guided Setup">
       <div className="mx-auto max-w-2xl space-y-6">
-        <div className="rounded-2xl border border-white/10 bg-[#121417] p-6 sm:p-8 space-y-6">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-[#A3E635] tabular-nums">
+              <p className="text-xs font-medium text-lime-700 dark:text-[#A3E635] tabular-nums">
                 Step {step} of {TOTAL_STEPS}
               </p>
-              <h2 className="mt-1 font-display text-2xl font-bold text-white">
+              <h2 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
                 {step === 1 && 'Personal Information'}
                 {step === 2 && 'Body Measurements'}
                 {step === 3 && 'Primary Fitness Goal'}
@@ -108,32 +112,32 @@ export const OnboardingPage: React.FC = () => {
                 {step === 7 && 'Workout Availability & Safety'}
               </h2>
             </div>
-            <span className="font-mono text-xs text-slate-400 tabular-nums">
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               {Math.round((step / TOTAL_STEPS) * 100)}%
             </span>
           </div>
 
-          <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+          <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
             <div
-              className="h-full bg-[#A3E635] transition-all duration-200"
+              className="h-full bg-[#84CC16] dark:bg-[#A3E635] transition-all duration-200"
               style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
             />
           </div>
 
           {step === 1 && (
             <div className="space-y-4">
-              <label className="block text-xs text-slate-300">
+              <label className={labelClass}>
                 Full Name
                 <input
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Enter your name"
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                  className={inputClass}
                 />
               </label>
               <div className="grid grid-cols-2 gap-4">
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Age (years)
                   <input
                     type="number"
@@ -141,15 +145,15 @@ export const OnboardingPage: React.FC = () => {
                     max={95}
                     value={age}
                     onChange={(e) => setAge(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                    className={`${inputClass} font-mono tabular-nums`}
                   />
                 </label>
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Biological Sex (for BMR formula)
                   <select
                     value={biologicalSex}
                     onChange={(e) => setBiologicalSex(e.target.value as BiologicalSex)}
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                    className={inputClass}
                   >
                     <option value="male">Male</option>
                     <option value="female">Female</option>
@@ -157,32 +161,32 @@ export const OnboardingPage: React.FC = () => {
                 </label>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Country
                   <input
                     type="text"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                    className={inputClass}
                   />
                 </label>
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Preferred Units
                   <select
                     value={preferredUnits}
                     onChange={(e) => setPreferredUnits(e.target.value as UnitSystem)}
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                    className={inputClass}
                   >
                     <option value="metric">Metric (kg / cm)</option>
                     <option value="imperial">Imperial (lb / ft)</option>
                   </select>
                 </label>
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Currency
                   <select
                     value={preferredCurrency}
                     onChange={(e) => setPreferredCurrency(e.target.value as CurrencyCode)}
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                    className={inputClass}
                   >
                     <option value="PKR">PKR</option>
                     <option value="USD">USD</option>
@@ -199,7 +203,7 @@ export const OnboardingPage: React.FC = () => {
             <div className="space-y-4">
               {preferredUnits === 'metric' ? (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <label className="block text-xs text-slate-300">
+                  <label className={labelClass}>
                     Height (cm)
                     <input
                       type="number"
@@ -207,10 +211,10 @@ export const OnboardingPage: React.FC = () => {
                       max={230}
                       value={heightCm}
                       onChange={(e) => setHeightCm(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </label>
-                  <label className="block text-xs text-slate-300">
+                  <label className={labelClass}>
                     Current Weight (kg)
                     <input
                       type="number"
@@ -219,10 +223,10 @@ export const OnboardingPage: React.FC = () => {
                       step="0.5"
                       value={currentWeightKg}
                       onChange={(e) => setCurrentWeightKg(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </label>
-                  <label className="block text-xs text-slate-300">
+                  <label className={labelClass}>
                     Target Weight (kg)
                     <input
                       type="number"
@@ -231,13 +235,13 @@ export const OnboardingPage: React.FC = () => {
                       step="0.5"
                       value={targetWeightKg}
                       onChange={(e) => setTargetWeightKg(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </label>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <label className="block text-xs text-slate-300">
+                  <label className={labelClass}>
                     Height (ft)
                     <input
                       type="number"
@@ -245,10 +249,10 @@ export const OnboardingPage: React.FC = () => {
                       max={7}
                       value={imperialHeight.feet}
                       onChange={(e) => setHeightCm(feetInchesToCm(Number(e.target.value), imperialHeight.inches))}
-                      className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </label>
-                  <label className="block text-xs text-slate-300">
+                  <label className={labelClass}>
                     Height (in)
                     <input
                       type="number"
@@ -256,38 +260,38 @@ export const OnboardingPage: React.FC = () => {
                       max={11}
                       value={imperialHeight.inches}
                       onChange={(e) => setHeightCm(feetInchesToCm(imperialHeight.feet, Number(e.target.value)))}
-                      className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </label>
-                  <label className="block text-xs text-slate-300">
+                  <label className={labelClass}>
                     Current (lb)
                     <input
                       type="number"
                       value={kgToLb(currentWeightKg)}
                       onChange={(e) => setCurrentWeightKg(lbToKg(Number(e.target.value)))}
-                      className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </label>
-                  <label className="block text-xs text-slate-300">
+                  <label className={labelClass}>
                     Target (lb)
                     <input
                       type="number"
                       value={kgToLb(targetWeightKg)}
                       onChange={(e) => setTargetWeightKg(lbToKg(Number(e.target.value)))}
-                      className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </label>
                 </div>
               )}
 
-              <label className="block text-xs text-slate-300">
+              <label className={labelClass}>
                 Optional Waist Measurement (cm)
                 <input
                   type="number"
                   value={waistCm}
                   onChange={(e) => setWaistCm(e.target.value)}
                   placeholder="Leave blank to skip"
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                  className={`${inputClass} font-mono tabular-nums`}
                 />
               </label>
             </div>
@@ -310,12 +314,12 @@ export const OnboardingPage: React.FC = () => {
                   onClick={() => setObjective(val)}
                   className={`rounded-xl border p-4 text-left transition-colors ${
                     objective === val
-                      ? 'border-[#A3E635] bg-[#A3E635]/10'
-                      : 'border-white/10 bg-[#090A0B] hover:border-white/25'
+                      ? 'border-lime-600 dark:border-[#A3E635] bg-lime-500/10 dark:bg-[#A3E635]/10'
+                      : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] hover:border-slate-300 dark:hover:border-white/25'
                   }`}
                 >
-                  <p className="text-sm font-semibold text-white">{title}</p>
-                  <p className="mt-1 text-xs text-slate-400">{desc}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{title}</p>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{desc}</p>
                 </button>
               ))}
             </div>
@@ -336,12 +340,12 @@ export const OnboardingPage: React.FC = () => {
                   onClick={() => setExperienceLevel(val)}
                   className={`rounded-xl border p-4 text-left transition-colors ${
                     experienceLevel === val
-                      ? 'border-[#A3E635] bg-[#A3E635]/10'
-                      : 'border-white/10 bg-[#090A0B] hover:border-white/25'
+                      ? 'border-lime-600 dark:border-[#A3E635] bg-lime-500/10 dark:bg-[#A3E635]/10'
+                      : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] hover:border-slate-300 dark:hover:border-white/25'
                   }`}
                 >
-                  <p className="text-sm font-semibold text-white">{title}</p>
-                  <p className="mt-1 text-xs text-slate-400">{desc}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{title}</p>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{desc}</p>
                 </button>
               ))}
             </div>
@@ -364,12 +368,12 @@ export const OnboardingPage: React.FC = () => {
                   onClick={() => setActivityLevel(val)}
                   className={`rounded-xl border p-3.5 text-left transition-colors ${
                     activityLevel === val
-                      ? 'border-[#A3E635] bg-[#A3E635]/10'
-                      : 'border-white/10 bg-[#090A0B] hover:border-white/25'
+                      ? 'border-lime-600 dark:border-[#A3E635] bg-lime-500/10 dark:bg-[#A3E635]/10'
+                      : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] hover:border-slate-300 dark:hover:border-white/25'
                   }`}
                 >
-                  <p className="text-sm font-semibold text-white">{title}</p>
-                  <p className="mt-0.5 text-xs text-slate-400">{desc}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{title}</p>
+                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{desc}</p>
                 </button>
               ))}
             </div>
@@ -377,12 +381,12 @@ export const OnboardingPage: React.FC = () => {
 
           {step === 6 && (
             <div className="space-y-4">
-              <label className="block text-xs text-slate-300">
+              <label className={labelClass}>
                 Dietary Pattern
                 <select
                   value={dietaryPreference}
                   onChange={(e) => setDietaryPreference(e.target.value as DietaryPreference)}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                  className={inputClass}
                 >
                   <option value="halal">Halal</option>
                   <option value="no_restrictions">No Restrictions</option>
@@ -393,47 +397,47 @@ export const OnboardingPage: React.FC = () => {
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Food Allergies (comma separated)
                   <input
                     type="text"
                     value={allergiesText}
                     onChange={(e) => setAllergiesText(e.target.value)}
                     placeholder="e.g., peanuts, shellfish"
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                    className={inputClass}
                   />
                 </label>
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Disliked Foods (comma separated)
                   <input
                     type="text"
                     value={dislikedText}
                     onChange={(e) => setDislikedText(e.target.value)}
                     placeholder="e.g., fish, broccoli"
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                    className={inputClass}
                   />
                 </label>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Preferred Everyday Foods
                   <input
                     type="text"
                     value={preferredMealsText}
                     onChange={(e) => setPreferredMealsText(e.target.value)}
                     placeholder="Eggs, Roti, Daal, Chicken, Dahi"
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                    className={inputClass}
                   />
                 </label>
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Daily Food Budget ({preferredCurrency})
                   <input
                     type="number"
                     min={0}
                     value={dailyFoodBudget}
                     onChange={(e) => setDailyFoodBudget(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                    className={`${inputClass} font-mono tabular-nums`}
                   />
                 </label>
               </div>
@@ -443,12 +447,12 @@ export const OnboardingPage: React.FC = () => {
           {step === 7 && (
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Available Training Days / Week
                   <select
                     value={workoutDaysPerWeek}
                     onChange={(e) => setWorkoutDaysPerWeek(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                    className={inputClass}
                   >
                     {[2, 3, 4, 5, 6].map((d) => (
                       <option key={d} value={d}>
@@ -457,7 +461,7 @@ export const OnboardingPage: React.FC = () => {
                     ))}
                   </select>
                 </label>
-                <label className="block text-xs text-slate-300">
+                <label className={labelClass}>
                   Preferred Session Duration (mins)
                   <input
                     type="number"
@@ -465,13 +469,13 @@ export const OnboardingPage: React.FC = () => {
                     max={150}
                     value={workoutDurationMins}
                     onChange={(e) => setWorkoutDurationMins(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white font-mono tabular-nums"
+                    className={`${inputClass} font-mono tabular-nums`}
                   />
                 </label>
               </div>
 
               <div>
-                <p className="text-xs text-slate-300 mb-2">Available Equipment</p>
+                <p className="text-xs text-slate-700 dark:text-slate-300 mb-2">Available Equipment</p>
                 <div className="flex flex-wrap gap-2">
                   {['Bodyweight', 'Dumbbell', 'Barbell', 'Cable', 'Machine', 'Kettlebell'].map((eq) => {
                     const selected = equipmentAvailable.includes(eq);
@@ -482,8 +486,8 @@ export const OnboardingPage: React.FC = () => {
                         onClick={() => toggleEquipment(eq)}
                         className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                           selected
-                            ? 'border-[#A3E635] bg-[#A3E635]/15 text-[#A3E635]'
-                            : 'border-white/10 bg-[#090A0B] text-slate-400 hover:text-white'
+                            ? 'border-lime-600 dark:border-[#A3E635] bg-lime-500/15 dark:bg-[#A3E635]/15 text-lime-800 dark:text-[#A3E635]'
+                            : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         {eq}
@@ -493,25 +497,25 @@ export const OnboardingPage: React.FC = () => {
                 </div>
               </div>
 
-              <label className="block text-xs text-slate-300">
+              <label className={labelClass}>
                 Optional Injuries or Joint Limitations (used to filter out conflicting movements)
                 <textarea
                   rows={3}
                   value={injuriesLimitations}
                   onChange={(e) => setInjuriesLimitations(e.target.value)}
                   placeholder="e.g., lower back sensitivity, knee discomfort, shoulder impingement (optional)"
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                  className={inputClass}
                 />
               </label>
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-4 border-t border-white/10">
+          <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-white/10">
             <button
               type="button"
               disabled={step === 1}
               onClick={() => setStep((s) => Math.max(1, s - 1))}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-white/5 disabled:opacity-30"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-white/10 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-30"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Previous</span>

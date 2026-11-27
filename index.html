@@ -13,8 +13,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#090A0B] text-slate-100 antialiased selection:bg-[#A3E635]/20 selection:text-[#A3E635]">
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#090A0B] dark:text-slate-100 antialiased selection:bg-[#A3E635]/20 selection:text-lime-800 dark:selection:text-[#A3E635]">
     <div id="root"></div>
+    <script>
+      try {
+        if (localStorage.getItem('fitcore-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

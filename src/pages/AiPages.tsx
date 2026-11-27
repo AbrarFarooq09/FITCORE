@@ -111,24 +111,24 @@ export const FoodScannerPage: React.FC = () => {
   return (
     <AppShell title="AI Food Photo Scanner">
       <div className="max-w-4xl space-y-6">
-        <div className="rounded-2xl border border-white/10 bg-[#121417] p-6 space-y-5">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <h2 className="font-display text-xl font-bold text-white">Scan Meal Photograph</h2>
-              <p className="text-xs text-slate-400 mt-1">
+              <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Scan Meal Photograph</h2>
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                 Photo recognition estimates ingredients and portion sizes via Gemini on the server. You must review and confirm estimates before anything is saved.
               </p>
             </div>
-            <Link to="/food-diary" className="text-xs font-medium text-[#A3E635] hover:underline">
+            <Link to="/food-diary" className="text-xs font-medium text-lime-700 dark:text-[#A3E635] hover:underline">
               Or Search Food Manually
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <div className="space-y-4">
-              <label className="flex flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-[#090A0B] p-6 text-center cursor-pointer hover:border-[#A3E635]/50 transition-colors">
-                <Upload className="h-6 w-6 text-[#A3E635] mb-2" />
-                <span className="text-sm font-medium text-white">Upload or Capture Meal Photo</span>
+              <label className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-white/20 bg-slate-50 dark:bg-[#090A0B] p-6 text-center cursor-pointer hover:border-lime-500/60 dark:hover:border-[#A3E635]/50 transition-colors">
+                <Upload className="h-6 w-6 text-lime-700 dark:text-[#A3E635] mb-2" />
+                <span className="text-sm font-medium text-slate-900 dark:text-white">Upload or Capture Meal Photo</span>
                 <span className="mt-1 text-xs text-slate-500">JPEG, PNG, or WebP · Max 4 MB</span>
                 <input
                   type="file"
@@ -139,14 +139,14 @@ export const FoodScannerPage: React.FC = () => {
                 />
               </label>
 
-              <label className="block text-xs text-slate-300">
+              <label className="block text-xs text-slate-700 dark:text-slate-300">
                 Optional Context (e.g., cooking oil, home-cooked daal, 2 rotis)
                 <input
                   type="text"
                   value={mealNotes}
                   onChange={(e) => setMealNotes(e.target.value)}
                   placeholder="Helps refine portion & oil estimates"
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2 text-sm text-white"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2 text-sm text-slate-900 dark:text-white"
                 />
               </label>
 
@@ -154,7 +154,7 @@ export const FoodScannerPage: React.FC = () => {
                 <select
                   value={mealSlot}
                   onChange={(e) => setMealSlot(e.target.value as MealSlot)}
-                  className="rounded-lg border border-white/10 bg-[#090A0B] px-3 py-2.5 text-xs text-white capitalize"
+                  className="rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-2.5 text-xs text-slate-900 dark:text-white capitalize"
                 >
                   <option value="breakfast">Breakfast</option>
                   <option value="lunch">Lunch</option>
@@ -174,7 +174,7 @@ export const FoodScannerPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#090A0B] min-h-[220px] flex items-center justify-center overflow-hidden">
+            <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] min-h-[220px] flex items-center justify-center overflow-hidden">
               {previewUrl ? (
                 <img src={previewUrl} alt="Uploaded meal preview" className="max-h-72 w-full object-contain" />
               ) : (
@@ -185,13 +185,13 @@ export const FoodScannerPage: React.FC = () => {
 
           {error && (
             <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 flex items-start justify-between gap-4">
-              <div className="flex items-start gap-2.5 text-xs text-rose-200">
+              <div className="flex items-start gap-2.5 text-xs text-rose-800 dark:text-rose-200">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
               <Link
                 to="/food-diary"
-                className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap"
+                className="rounded-lg bg-slate-200 dark:bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-900 dark:text-white whitespace-nowrap"
               >
                 Manual Search
               </Link>
@@ -200,68 +200,68 @@ export const FoodScannerPage: React.FC = () => {
         </div>
 
         {items.length > 0 && (
-          <div className="rounded-2xl border border-[#A3E635]/40 bg-[#121417] p-6 space-y-4">
+          <div className="rounded-2xl border border-lime-500/50 dark:border-[#A3E635]/40 bg-white dark:bg-[#121417] p-6 space-y-4">
             <div>
-              <h3 className="font-display text-xl font-bold text-white">Review & Confirm Estimates</h3>
-              {summary && <p className="text-xs text-slate-300 mt-1">{summary}</p>}
-              <p className="text-[11px] text-amber-300 mt-1">
+              <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">Review & Confirm Estimates</h3>
+              {summary && <p className="text-xs text-slate-700 dark:text-slate-300 mt-1">{summary}</p>}
+              <p className="text-[11px] text-amber-700 dark:text-amber-300 mt-1">
                 {disclaimer || 'Photo estimates are approximate. Adjust portions or macros below before logging.'}
               </p>
             </div>
 
             <div className="space-y-3">
               {items.map((item, idx) => (
-                <div key={`${item.foodName}-${idx}`} className="rounded-xl border border-white/10 bg-[#090A0B] p-4 grid grid-cols-1 sm:grid-cols-6 gap-3 items-end">
-                  <label className="sm:col-span-2 block text-[11px] text-slate-400">
+                <div key={`${item.foodName}-${idx}`} className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] p-4 grid grid-cols-1 sm:grid-cols-6 gap-3 items-end">
+                  <label className="sm:col-span-2 block text-[11px] text-slate-600 dark:text-slate-400">
                     Food Name
                     <input
                       type="text"
                       value={item.foodName}
                       onChange={(e) => updateItem(idx, { foodName: e.target.value })}
-                      className="mt-1 w-full rounded border border-white/10 bg-[#121417] px-2.5 py-1.5 text-xs text-white"
+                      className="mt-1 w-full rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                     />
                   </label>
-                  <label className="block text-[11px] text-slate-400">
+                  <label className="block text-[11px] text-slate-600 dark:text-slate-400">
                     Portion
                     <input
                       type="text"
                       value={item.portionEstimate}
                       onChange={(e) => updateItem(idx, { portionEstimate: e.target.value })}
-                      className="mt-1 w-full rounded border border-white/10 bg-[#121417] px-2.5 py-1.5 text-xs text-white"
+                      className="mt-1 w-full rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                     />
                   </label>
-                  <label className="block text-[11px] text-slate-400">
+                  <label className="block text-[11px] text-slate-600 dark:text-slate-400">
                     Calories
                     <input
                       type="number"
                       value={item.calories}
                       onChange={(e) => updateItem(idx, { calories: Number(e.target.value) })}
-                      className="mt-1 w-full rounded border border-white/10 bg-[#121417] px-2.5 py-1.5 text-xs text-white font-mono"
+                      className="mt-1 w-full rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
                     />
                   </label>
-                  <label className="block text-[11px] text-slate-400">
+                  <label className="block text-[11px] text-slate-600 dark:text-slate-400">
                     Protein (g)
                     <input
                       type="number"
                       value={item.proteinG}
                       onChange={(e) => updateItem(idx, { proteinG: Number(e.target.value) })}
-                      className="mt-1 w-full rounded border border-white/10 bg-[#121417] px-2.5 py-1.5 text-xs text-white font-mono"
+                      className="mt-1 w-full rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
                     />
                   </label>
-                  <label className="block text-[11px] text-slate-400">
+                  <label className="block text-[11px] text-slate-600 dark:text-slate-400">
                     Carbs / Fat (g)
                     <div className="mt-1 flex gap-1">
                       <input
                         type="number"
                         value={item.carbsG}
                         onChange={(e) => updateItem(idx, { carbsG: Number(e.target.value) })}
-                        className="w-1/2 rounded border border-white/10 bg-[#121417] px-2 py-1.5 text-xs text-white font-mono"
+                        className="w-1/2 rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] px-2 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
                       />
                       <input
                         type="number"
                         value={item.fatG}
                         onChange={(e) => updateItem(idx, { fatG: Number(e.target.value) })}
-                        className="w-1/2 rounded border border-white/10 bg-[#121417] px-2 py-1.5 text-xs text-white font-mono"
+                        className="w-1/2 rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-[#121417] px-2 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
                       />
                     </div>
                   </label>
@@ -400,20 +400,20 @@ export const AiCoachPage: React.FC = () => {
   return (
     <AppShell title="AI Fitness Coach">
       <div className="max-w-4xl space-y-5">
-        <div className="rounded-2xl border border-white/10 bg-[#121417] p-4 flex flex-wrap gap-2">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-4 flex flex-wrap gap-2">
           {STARTER_PROMPTS.map((q) => (
             <button
               key={q}
               type="button"
               onClick={() => sendQuestion(q)}
-              className="rounded-lg border border-white/10 bg-[#090A0B] px-3 py-1.5 text-xs text-slate-300 hover:border-[#A3E635]/40 hover:text-white transition-colors"
+              className="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:border-lime-500/50 dark:hover:border-[#A3E635]/40 hover:text-slate-900 dark:hover:text-white transition-colors"
             >
               {q}
             </button>
           ))}
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#121417] flex flex-col h-[520px]">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] flex flex-col h-[520px]">
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             {messages.map((m, idx) => (
               <div
@@ -424,11 +424,11 @@ export const AiCoachPage: React.FC = () => {
                   className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
                     m.role === 'user'
                       ? 'bg-[#A3E635] text-[#090A0B] font-medium'
-                      : 'border border-white/10 bg-[#090A0B] text-slate-200'
+                      : 'border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] text-slate-800 dark:text-slate-200'
                   }`}
                 >
                   {m.role === 'assistant' && (
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#A3E635] mb-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-lime-700 dark:text-[#A3E635] mb-1">
                       <Sparkles className="h-3.5 w-3.5" />
                       <span>FITCORE Coach</span>
                     </div>
@@ -438,7 +438,7 @@ export const AiCoachPage: React.FC = () => {
               </div>
             ))}
             {sending && (
-              <div className="text-xs text-slate-400">Coach is reviewing your context...</div>
+              <div className="text-xs text-slate-600 dark:text-slate-400">Coach is reviewing your context...</div>
             )}
           </div>
 
@@ -447,14 +447,14 @@ export const AiCoachPage: React.FC = () => {
               e.preventDefault();
               sendQuestion(input);
             }}
-            className="border-t border-white/10 p-4 flex gap-3"
+            className="border-t border-slate-200 dark:border-white/10 p-4 flex gap-3"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about nutrition, workouts, recovery, or progress..."
-              className="flex-1 rounded-lg border border-white/10 bg-[#090A0B] px-4 py-2.5 text-sm text-white"
+              className="flex-1 rounded-lg border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-4 py-2.5 text-sm text-slate-900 dark:text-white"
             />
             <button
               type="submit"

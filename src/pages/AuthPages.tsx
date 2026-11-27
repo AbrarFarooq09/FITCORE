@@ -7,21 +7,21 @@ import { useFitCore } from '../context/FitCoreContext';
 const SupabaseSetupNotice: React.FC<{ onEnterSandbox: () => void }> = ({ onEnterSandbox }) => (
   <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 space-y-3">
     <div className="flex items-start gap-3">
-      <Database className="h-5 w-5 text-amber-300 shrink-0 mt-0.5" />
+      <Database className="h-5 w-5 text-amber-600 dark:text-amber-300 shrink-0 mt-0.5" />
       <div className="space-y-1.5">
-        <h2 className="text-sm font-semibold text-white">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
           Supabase Database & Authentication Not Configured Yet
         </h2>
-        <p className="text-xs leading-relaxed text-amber-100/90">
-          Add <code className="bg-black/40 px-1 py-0.5 rounded">VITE_SUPABASE_URL</code>,{' '}
-          <code className="bg-black/40 px-1 py-0.5 rounded">VITE_SUPABASE_ANON_KEY</code>, and{' '}
-          <code className="bg-black/40 px-1 py-0.5 rounded">SUPABASE_SERVICE_ROLE_KEY</code> to your environment and run{' '}
-          <code className="bg-black/40 px-1 py-0.5 rounded">supabase/migrations/001_fitcore_schema.sql</code> to enable persistent user accounts.
+        <p className="text-xs leading-relaxed text-amber-900 dark:text-amber-100/90">
+          Add <code className="bg-black/10 dark:bg-black/40 px-1 py-0.5 rounded">VITE_SUPABASE_URL</code>,{' '}
+          <code className="bg-black/10 dark:bg-black/40 px-1 py-0.5 rounded">VITE_SUPABASE_ANON_KEY</code>, and{' '}
+          <code className="bg-black/10 dark:bg-black/40 px-1 py-0.5 rounded">SUPABASE_SERVICE_ROLE_KEY</code> to your environment and run{' '}
+          <code className="bg-black/10 dark:bg-black/40 px-1 py-0.5 rounded">supabase/migrations/001_fitcore_schema.sql</code> to enable persistent user accounts.
         </p>
       </div>
     </div>
     <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
-      <span className="text-[11px] text-amber-200/80">
+      <span className="text-[11px] text-amber-800 dark:text-amber-200/80">
         Need to inspect the full FITCORE platform right now?
       </span>
       <button
@@ -72,23 +72,23 @@ export const LoginPage: React.FC = () => {
     <PublicLayout>
       <section className="mx-auto max-w-md px-6 py-14 lg:py-20 space-y-6">
         <div className="space-y-2">
-          <h1 className="font-display text-4xl font-bold text-white">Sign in to FITCORE</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="font-display text-4xl font-bold text-slate-900 dark:text-white">Sign in to FITCORE</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Access your metabolic analysis, food diary, workout logs, and AI fitness coach.
           </p>
         </div>
 
         {!isSupabaseConfigured && <SupabaseSetupNotice onEnterSandbox={handleSandbox} />}
 
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-white/10 bg-[#121417] p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6 space-y-4">
           {error && (
-            <div className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+            <div className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-200">
               <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
-          <label className="block text-xs text-slate-300">
+          <label className="block text-xs text-slate-700 dark:text-slate-300">
             Email Address
             <input
               type="email"
@@ -97,11 +97,11 @@ export const LoginPage: React.FC = () => {
               required
               disabled={!isSupabaseConfigured}
               placeholder="you@example.com"
-              className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white disabled:opacity-50"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white disabled:opacity-50"
             />
           </label>
 
-          <label className="block text-xs text-slate-300">
+          <label className="block text-xs text-slate-700 dark:text-slate-300">
             Password
             <input
               type="password"
@@ -110,15 +110,15 @@ export const LoginPage: React.FC = () => {
               required
               disabled={!isSupabaseConfigured}
               placeholder="••••••••"
-              className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white disabled:opacity-50"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white disabled:opacity-50"
             />
           </label>
 
           <div className="flex items-center justify-between text-xs">
-            <Link to="/forgot-password" className="text-[#A3E635] hover:underline">
+            <Link to="/forgot-password" className="text-lime-700 dark:text-[#A3E635] hover:underline">
               Forgot password?
             </Link>
-            <Link to="/register" className="text-slate-400 hover:text-white">
+            <Link to="/register" className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
               Create account
             </Link>
           </div>
@@ -187,8 +187,8 @@ export const RegisterPage: React.FC = () => {
     <PublicLayout>
       <section className="mx-auto max-w-md px-6 py-14 lg:py-20 space-y-6">
         <div className="space-y-2">
-          <h1 className="font-display text-4xl font-bold text-white">Create your FITCORE account</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="font-display text-4xl font-bold text-slate-900 dark:text-white">Create your FITCORE account</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Personalize your calorie targets, meal plans, and workout splits in a few steps.
           </p>
         </div>
@@ -196,28 +196,28 @@ export const RegisterPage: React.FC = () => {
         {!isSupabaseConfigured && <SupabaseSetupNotice onEnterSandbox={handleSandbox} />}
 
         {verificationSent ? (
-          <div className="rounded-2xl border border-[#A3E635]/40 bg-[#A3E635]/10 p-6 space-y-3">
-            <div className="flex items-center gap-2 text-[#A3E635]">
+          <div className="rounded-2xl border border-lime-600/40 dark:border-[#A3E635]/40 bg-lime-500/10 dark:bg-[#A3E635]/10 p-6 space-y-3">
+            <div className="flex items-center gap-2 text-lime-700 dark:text-[#A3E635]">
               <CheckCircle2 className="h-5 w-5" />
-              <h2 className="text-sm font-semibold text-white">Verify Your Email Address</h2>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Verify Your Email Address</h2>
             </div>
-            <p className="text-xs leading-relaxed text-slate-300">
+            <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
               We sent a verification link to <strong>{email}</strong>. Open the link in your inbox to activate your account and launch onboarding.
             </p>
-            <Link to="/login" className="inline-block text-xs font-semibold text-[#A3E635] hover:underline">
+            <Link to="/login" className="inline-block text-xs font-semibold text-lime-700 dark:text-[#A3E635] hover:underline">
               Return to Sign In
             </Link>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="rounded-2xl border border-white/10 bg-[#121417] p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6 space-y-4">
             {error && (
-              <div className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+              <div className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-200">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
-            <label className="block text-xs text-slate-300">
+            <label className="block text-xs text-slate-700 dark:text-slate-300">
               Full Name
               <input
                 type="text"
@@ -225,11 +225,11 @@ export const RegisterPage: React.FC = () => {
                 onChange={(e) => setFullName(e.target.value)}
                 required
                 placeholder="Ayesha Khan / Hamza Ali"
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
               />
             </label>
 
-            <label className="block text-xs text-slate-300">
+            <label className="block text-xs text-slate-700 dark:text-slate-300">
               Email Address
               <input
                 type="email"
@@ -238,11 +238,11 @@ export const RegisterPage: React.FC = () => {
                 required
                 disabled={!isSupabaseConfigured}
                 placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white disabled:opacity-50"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white disabled:opacity-50"
               />
             </label>
 
-            <label className="block text-xs text-slate-300">
+            <label className="block text-xs text-slate-700 dark:text-slate-300">
               Password (minimum 8 characters)
               <input
                 type="password"
@@ -251,11 +251,11 @@ export const RegisterPage: React.FC = () => {
                 required
                 disabled={!isSupabaseConfigured}
                 placeholder="••••••••"
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white disabled:opacity-50"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white disabled:opacity-50"
               />
             </label>
 
-            <label className="block text-xs text-slate-300">
+            <label className="block text-xs text-slate-700 dark:text-slate-300">
               Confirm Password
               <input
                 type="password"
@@ -264,7 +264,7 @@ export const RegisterPage: React.FC = () => {
                 required
                 disabled={!isSupabaseConfigured}
                 placeholder="••••••••"
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white disabled:opacity-50"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white disabled:opacity-50"
               />
             </label>
 
@@ -276,9 +276,9 @@ export const RegisterPage: React.FC = () => {
               {loading ? 'Creating account...' : 'Create Account'}
             </button>
 
-            <p className="text-center text-xs text-slate-400">
+            <p className="text-center text-xs text-slate-600 dark:text-slate-400">
               Already registered?{' '}
-              <Link to="/login" className="text-[#A3E635] hover:underline">
+              <Link to="/login" className="text-lime-700 dark:text-[#A3E635] hover:underline">
                 Sign in
               </Link>
             </p>
@@ -311,41 +311,41 @@ export const ForgotPasswordPage: React.FC = () => {
 
   return (
     <PublicLayout>
-      <section className="mx-auto max-w-md px-6 py-16 lg:py-24 space-y-6">
+      <section className="mx-auto max-w-md px-6 py-14 lg:py-24 space-y-6">
         <div className="space-y-2">
-          <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#121417] text-[#A3E635]">
+          <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] text-lime-700 dark:text-[#A3E635]">
             <KeyRound className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-4xl font-bold text-white">Reset your password</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="font-display text-4xl font-bold text-slate-900 dark:text-white">Reset your password</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Enter your account email and Supabase will send a secure password recovery link.
           </p>
         </div>
 
         {!isSupabaseConfigured && (
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-100">
-            Supabase authentication is not configured yet. Set <code className="bg-black/40 px-1 rounded">VITE_SUPABASE_URL</code> and <code className="bg-black/40 px-1 rounded">VITE_SUPABASE_ANON_KEY</code> to enable password recovery emails.
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-100">
+            Supabase authentication is not configured yet. Set <code className="bg-black/10 dark:bg-black/40 px-1 rounded">VITE_SUPABASE_URL</code> and <code className="bg-black/10 dark:bg-black/40 px-1 rounded">VITE_SUPABASE_ANON_KEY</code> to enable password recovery emails.
           </div>
         )}
 
         {sent ? (
-          <div className="rounded-2xl border border-[#A3E635]/40 bg-[#A3E635]/10 p-6 text-sm text-slate-200 space-y-2">
-            <p className="font-semibold text-white">Recovery Email Sent</p>
-            <p className="text-xs text-slate-300">
+          <div className="rounded-2xl border border-lime-600/40 dark:border-[#A3E635]/40 bg-lime-500/10 dark:bg-[#A3E635]/10 p-6 text-sm text-slate-700 dark:text-slate-200 space-y-2">
+            <p className="font-semibold text-slate-900 dark:text-white">Recovery Email Sent</p>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
               If an account exists for {email}, you will receive a password reset link shortly.
             </p>
-            <Link to="/login" className="inline-block pt-2 text-xs font-semibold text-[#A3E635] hover:underline">
+            <Link to="/login" className="inline-block pt-2 text-xs font-semibold text-lime-700 dark:text-[#A3E635] hover:underline">
               Back to Sign In
             </Link>
           </div>
         ) : (
-          <form onSubmit={handleReset} className="rounded-2xl border border-white/10 bg-[#121417] p-6 space-y-4">
+          <form onSubmit={handleReset} className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121417] p-6 space-y-4">
             {error && (
-              <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+              <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-200">
                 {error}
               </div>
             )}
-            <label className="block text-xs text-slate-300">
+            <label className="block text-xs text-slate-700 dark:text-slate-300">
               Email Address
               <input
                 type="email"
@@ -353,7 +353,7 @@ export const ForgotPasswordPage: React.FC = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={!isSupabaseConfigured}
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#090A0B] px-3.5 py-2.5 text-sm text-white disabled:opacity-50"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0B] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white disabled:opacity-50"
               />
             </label>
             <button
