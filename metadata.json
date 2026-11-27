@@ -1,0 +1,6 @@
+{
+  "name": "FITCORE",
+  "description": "Understand Your Body. Train Smarter. Live Stronger. Personal fitness intelligence, nutrition tracking, and workout planning platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
